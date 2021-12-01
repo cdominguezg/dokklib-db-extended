@@ -7,14 +7,14 @@ def local_scheme(version):
     return ""
 setup(
     name='dokklib_db_extended',
-    version='0.1.7',
+    version='0.1.8',
     author='Agost Biro, Cristian Dominguez',
     author_email='agost+dokklib_db_extended@dokknet.com, crisdomgo@gmail.com',
     description='DynamoDB Single Table Library',
     long_description=long_description,
     long_description_content_type='text/markdown',
     url='https://github.com/cdominguezg/dokklib-db-extended',
-    download_url='https://github.com/cdominguezg/dokklib-db-extended/archive/v0.1.7.tar.gz',
+    download_url='https://github.com/cdominguezg/dokklib-db-extended/archive/v0.1.8.tar.gz',
     packages=find_packages(exclude=['tests*']),
     use_scm_version=False,
     # Needed to let mypy use package for type hints
