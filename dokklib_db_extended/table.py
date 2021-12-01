@@ -279,11 +279,10 @@ class Table:
         response = self._table.scan(FilterExpression=key_condition)
         items = response.get('Items', [])
         while 'LastEvaluatedKey' in response:
-            response = self._table.scan(ExclusiveStartKey=response['LastEvaluatedKey'])
+            response = self._table.scan(FilterExpression= key_condition, ExclusiveStartKey=response['LastEvaluatedKey'])
             items.extend(response.get('Items', []))
 
         stripped_items = [self._strip_prefixes(item) for item in items]
-
         return stripped_items
 
     def get(self, pk: PartitionKey, sk: SortKey,
